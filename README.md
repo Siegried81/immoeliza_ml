@@ -217,7 +217,7 @@ Several cleaning operations were performed before training the models.
 
 The dataset contained missing values in both numerical and categorical features.
 
-Instead of removing every incomplete row—which would significantly reduce the dataset size—missing values were imputed during preprocessing:
+Instead of removing every incomplete row, which would significantly reduce the dataset size, missing values were imputed during preprocessing:
 
 - **Numerical features:** median imputation (`SimpleImputer(strategy="median")`)
 - **Categorical features:** a constant `"missing"` category (`SimpleImputer(strategy="constant")`)
@@ -314,7 +314,7 @@ An earlier `run_preprocessing()` in `src/preprocessing.py` wrote a
 Nothing read the file (`src/train.py` loads `cleaned_data.json` directly), so
 removing it loses no step of the pipeline and takes away the trap. Feature
 selection, if it comes back, belongs inside the Pipeline so it is fitted on the
-training split only — which is what `get_preprocessor()` is for.
+training split only, which is what `get_preprocessor()` is for.
 `remove_highly_correlated_features()` is kept: it compares features with each
 other and never with the target, so it does not leak.
 
@@ -387,7 +387,7 @@ This improves optimization, accelerates convergence, and ensures that all numeri
 
 Not every machine learning algorithm benefits from feature scaling.
 
-Tree-based methods—including **Decision Trees**, **Random Forest**, and **XGBoost**—split the data using threshold values.
+Tree-based methods (including **Decision Trees**, **Random Forest**, and **XGBoost**) split the data using threshold values.
 
 For example:
 
@@ -631,8 +631,8 @@ sit in a table beside a euro MAE and RMSE.
 
 > Measuring this settled a question this README used to leave open. The 0.7663
 > printed before was assumed to be the log-scale number and expected to drop
-> once measured in euros; it did not. The euro R² is 0.7650 — the same figure
-> within run-to-run noise — and it is the LOG scale that is higher, at 0.8332.
+> once measured in euros; it did not. The euro R² is 0.7650 (the same figure
+> within run-to-run noise), and it is the LOG scale that is higher, at 0.8332.
 > So the old R² was already comparable with the MAE and RMSE beside it.
 
 **Read MAPE with its median.** 20.90% is pulled up by the cheap end of the
@@ -927,7 +927,7 @@ same 3,150 held-out rows, the two XGBoost scripts now agree:
 
 They did not agree before, and reconciling them found a bug worth stating. The
 tuned script picked its features with `select_dtypes`, which swallowed every
-numeric column — including `price_per_m2`, which `cleaning.py` writes into
+numeric column, including `price_per_m2`, which `cleaning.py` writes into
 `cleaned_data.json` as `price / livable_surface`. With `livable_surface` also a
 feature, the model could recover the answer as `price_per_m2 * livable_surface`,
 and scored R² 0.9066 with a 4.03% median error by doing so. On a real listing
